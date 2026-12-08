@@ -330,6 +330,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .sec{scroll-margin-top:72px}
   .hsearch{margin-top:22px}
 }
+
+/* v6: denser catalog rows, transposed capability table */
+.r{grid-template-columns:minmax(170px,230px) minmax(0,1fr) auto 18px;gap:4px 20px;align-items:baseline;padding:11px 10px}
+.r .nl{flex-direction:column;align-items:flex-start;gap:0;min-width:0}
+.r .nl .dotrec{position:absolute;margin-left:-13px;margin-top:9px}
+.r .nl{position:relative}
+.r .n{font-size:15px;word-break:break-word;line-height:1.35}
+.r .src{font-size:12px}
+.r .ds{margin-top:0;font-size:14.5px;line-height:1.5;-webkit-line-clamp:1}
+.r .fx{margin-top:2px;font-size:12.5px}
+.r .tags{flex-wrap:nowrap;max-width:none;padding-top:0}
+.r .lk{padding-top:0}
+td.capn{min-width:230px;color:var(--fg)}
+td.capn b{font-family:var(--mono);color:var(--fg);margin-right:4px}
+td.bm{color:var(--mut);font-size:13.5px;min-width:160px}
+th.llmh{font-family:var(--mono);cursor:pointer}
+th.llmh:hover{color:var(--blue2)}
+.cands{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.cands .cl{font-size:13.5px;color:var(--mut);margin-right:6px}
+.chip{font-family:var(--mono);font-size:13px;color:var(--fg2);background:var(--s1);border:1px solid var(--line);padding:4px 11px;border-radius:999px;transition:.12s}
+.chip:hover{border-color:#555;color:var(--fg)}
+tr.llmrow td:first-child{color:var(--green)}
+@media (max-width:900px){
+  .r{grid-template-columns:minmax(0,1fr) 18px;gap:2px 12px}
+  .r .nl{flex-direction:row;align-items:baseline;gap:8px;grid-column:1;grid-row:1}
+  .r .mn{grid-column:1/-1;grid-row:2}
+  .r .tags{grid-column:1/-1;grid-row:3;justify-content:flex-start;max-width:none;margin-top:4px}
+  .r .lk{grid-column:2;grid-row:1}
+  .r .ds{-webkit-line-clamp:2}
+}
+.fbar{background:var(--bg);box-shadow:-28px 0 0 var(--bg),28px 0 0 var(--bg)}
 </style>
 </head>
 <body>
@@ -384,7 +415,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <p>The LLM's part in an atom mapping run splits into 8 capabilities. Each LLM is tested on them, and each step goes to the LLM that does it best. Cell text comes from real run records.</p></div>
   <h3 class="sub">1. Capability test table</h3>
   <div class="tablewrap"><table id="matrix"></table></div>
-  <p class="foot">The top two rows are LLMs with run records; the eight below are test candidates chosen from external research (click a name for the reason). The text under each column name is the benchmark or data to reuse for that test.</p>
+  <div class="cands" id="cands"></div>
+  <p class="foot">Rows are the capabilities; columns are the LLMs with run records, and the text in each cell is what the runs showed. The candidates below were chosen from external research; click one for the reason. "Reuse for testing" is the benchmark or data to reuse for that test.</p>
   <h3 class="sub">2. Who handles each step</h3>
   <div class="tablewrap"><table id="route"></table></div>
   <p class="foot">Steps whose result a program can check are done by programs. LLMs only read or choose, and only those steps are routed.</p>
@@ -480,7 +512,7 @@ function sideHTML(){
 }
 function facts(i){
   const f = [];
-  if (i.use && i.use.runs) f.push(i.layer==="llm" ? `${N(i.use.runs)} runs` : `used in ${N(i.use.runs)} runs`);
+  if (i.use && i.use.runs){ const rn = `${N(i.use.runs)} run${i.use.runs===1?"":"s"}`; f.push(i.layer==="llm" ? rn : `used in ${rn}`); }
   if (i.layer==="llm"){ if (i.params) f.push(i.params); if (i.context) f.push(i.context+" context"); }
   else if (i.ver) f.push("v"+i.ver);
   if (i.state) f.push(i.state);
@@ -496,11 +528,11 @@ function row(i){
   if (i.hs) tags.push(HS[i.hs]);
   if (i.cand) tags.push(`<span class="t gold">Test candidate</span>`);
   if (i.unver) tags.push(`<span class="t bad">Unverified</span>`);
-  (i.gaps || (i.rec && i.rec.gaps) || []).forEach(g => tags.push(`<span class="t gap">${g}</span>`));
+  const gs = i.gaps || (i.rec && i.rec.gaps) || []; if (gs.length) tags.push(`<span class="t gap" title="Capability gaps">${gs.join(" · ")}</span>`);
   const fx = facts(i);
   return `<div class="r" data-id="${esc(i.id)}" data-l="${i.layer}" tabindex="0">
-    <div class="mn"><div class="nl">${hasRec(i)?'<span class="dotrec" title="Has run records"></span>':""}<span class="n">${esc(i.id)}</span><span class="src s-${i.src}">${SRC[i.src]}</span></div>
-      <div class="ds">${esc(d)}</div>${fx?`<div class="fx">${fx}</div>`:""}</div>
+    <div class="nl">${hasRec(i)?'<span class="dotrec" title="Has run records"></span>':""}<span class="n">${esc(i.id)}</span><span class="src s-${i.src}">${SRC[i.src]}</span></div>
+    <div class="mn"><div class="ds" title="${esc(d)}">${esc(d)}</div>${fx?`<div class="fx">${fx}</div>`:""}</div>
     <div class="tags">${tags.join("")}</div>
     <div class="lk">${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener" title="${esc(i.url)}">↗</a>`:""}</div></div>`;
 }
@@ -620,11 +652,13 @@ $("list").onkeydown = e => { const r=e.target.closest(".r"); if(r && e.key==="En
 $("scrim").onclick = close;
 document.addEventListener("keydown", e => { if (e.key==="Escape") close(); if (e.key==="/" && document.activeElement.tagName!=="INPUT"){ e.preventDefault(); (scrollY < 400 ? $("hq") : $("q")).focus(); } });
 
-const nRec = Object.keys(D.matrix).length;
-$("matrix").innerHTML = `<thead><tr><th>LLM</th>${D.capcols.map(([c,n,g,b])=>`<th><b>${c}</b> ${esc(n)}${g!=="—"?` <span class="t gap">${g}</span>`:""}<small>${esc(b)}</small></th>`).join("")}</tr></thead><tbody>` +
-  Object.keys(D.matrix).concat(D.cand).map((id,k) => `<tr class="${k===nRec?"split":""}"><th data-open="${esc(id)}" data-ol="llm">${esc(id)}</th>${D.capcols.map(([c]) => { const v = (D.matrix[id]||{})[c]; return `<td class="${!v?"none":/not tested|in progress/i.test(v)?"wait":"has"}">${esc(v||"·")}</td>`; }).join("")}</tr>`).join("") + `</tbody>`;
-$("route").innerHTML = `<thead><tr><th>Step</th><th>What it does</th><th>Who does it</th><th>LLM capability needed</th><th>Route to</th></tr></thead><tbody>` +
-  D.route.map(([p,w,who,c]) => { const L=/LLM/.test(who); return `<tr class="${L?"llmrow":""}"><td class="mono">${p}</td><td>${esc(w)}</td><td>${esc(who)}</td><td>${esc(c)}</td><td class="${L?"wait":"none"}">${L?"decide after tests":"—"}</td></tr>`; }).join("") + `</tbody>`;
+const recIds = Object.keys(D.matrix);
+const cellCls = v => !v ? "none" : /not tested|in progress/i.test(v) ? "wait" : "has";
+$("matrix").innerHTML = `<thead><tr><th>Capability</th><th>Reuse for testing</th>${recIds.map(id=>`<th class="llmh" data-open="${esc(id)}" data-ol="llm">${esc(id)}</th>`).join("")}</tr></thead><tbody>` +
+  D.capcols.map(([c,n,g,b]) => `<tr><td class="capn"><b>${c}</b> ${esc(n)}${g!=="—"?` <span class="t gap">${g}</span>`:""}</td><td class="bm">${esc(b)}</td>${recIds.map(id => { const v=(D.matrix[id]||{})[c]; return `<td class="${cellCls(v)}">${esc(v||"·")}</td>`; }).join("")}</tr>`).join("") + `</tbody>`;
+$("cands").innerHTML = `<span class="cl">Test candidates, no runs yet</span>` + D.cand.map(id => `<button class="chip" data-open="${esc(id)}" data-ol="llm">${esc(id)}</button>`).join("");
+$("route").innerHTML = `<thead><tr><th>Step</th><th>What it does</th><th>Who does it</th><th>LLM capability needed</th></tr></thead><tbody>` +
+  D.route.map(([p,w,who,c]) => { const L=/LLM/.test(who); return `<tr class="${L?"llmrow":""}"><td class="mono">${p}</td><td>${esc(w)}</td><td>${esc(who)}${L?` <span class="t gold">routed · decide after tests</span>`:""}</td><td class="${c&&c!=="—"?"":"none"}">${esc(c||"—")}</td></tr>`; }).join("") + `</tbody>`;
 $("routers").innerHTML = D.items.filter(i=>i.cat==="l_router").map(i =>
   `<button class="rr" data-open="${esc(i.id)}" data-ol="llm"><b>${esc(i.id)}</b><span>${esc(i.en||i.ko||"")}</span></button>`).join("");
 $("gaptable").innerHTML = `<thead><tr><th>ID</th><th>Target</th><th>Missing capability</th><th>What is needed</th></tr></thead><tbody>` +
