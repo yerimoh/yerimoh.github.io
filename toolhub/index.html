@@ -20,7 +20,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;background:var(--bg)}
-body{font-family:var(--sans);color:var(--body);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:var(--sans);color:var(--body);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
@@ -266,34 +266,73 @@ section#llm,section#gaps,section#about{border-top:1px solid var(--line2)}
 @media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr);gap:16px}
  .r{grid-template-columns:1fr auto;gap:6px 12px}.r .ds{grid-column:1/-1}.r .fx{grid-column:1/-1}.r .lk{display:none}.two{grid-template-columns:1fr}.bar{top:56px}}
 
-html,body{max-width:100%;overflow-x:hidden}
+html,body{max-width:100%;overflow-x:clip}
 @media (max-width:640px){h1{font-size:clamp(34px,10.5vw,60px)}.eyebrow{flex-wrap:wrap;justify-content:center;font-size:12px}.lede{font-size:15px}
  .stats{grid-template-columns:repeat(2,1fr)}.stats div:last-child{grid-column:1/-1}.wrap{padding:0 18px}nav .wrap{gap:12px}.hero{padding:80px 0 50px}
  .seg{flex-wrap:wrap;border-radius:14px}.bar .search{min-width:0;flex:1 1 100%}.defs{grid-template-columns:1fr}.defs dt{border-bottom:0;padding-bottom:0}}
 
 #matrix{min-width:1240px}#matrix tbody th{min-width:190px}#matrix td{min-width:118px}
 
-section#now{border-top:1px solid var(--line2);padding:70px 0 60px}
-.nowgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:start}
-.nowgrid .defs{grid-template-columns:130px 1fr}
-.nowgrid .defs dd{color:var(--body);line-height:1.65}
-.muted2{color:var(--faint);font-size:13px}
-.sbar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:4px 0 10px;gap:2px}
+section#now{border-top:0;padding:64px 0 56px}
+.nowh{font-size:clamp(34px,4.4vw,54px);margin:10px 0 14px}
+.nowlede{color:var(--faint);font-size:14px;max-width:760px;margin-bottom:30px}
+.board{position:relative;border-radius:24px;padding:1px;background:linear-gradient(135deg,rgba(26,64,255,.7),rgba(139,92,246,.35) 35%,rgba(255,255,255,.06) 70%)}
+.board>*{position:relative}
+.llmstrip{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;padding:30px 32px;border-radius:23px 23px 0 0;
+  background:radial-gradient(70% 120% at 0% 0%,rgba(26,64,255,.28),transparent 60%),#121214}
+.livepill{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-family:var(--mono);color:var(--green);padding:4px 10px;border-radius:999px;background:rgba(62,213,152,.1);border:1px solid rgba(62,213,152,.3)}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(62,213,152,.7);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,213,152,.6)}70%{box-shadow:0 0 0 10px rgba(62,213,152,0)}100%{box-shadow:0 0 0 0 rgba(62,213,152,0)}}
+.model{font-size:clamp(30px,3.6vw,44px);color:var(--ink);font-weight:500;letter-spacing:-.02em;margin:14px 0 12px}
+.mmeta{display:flex;flex-wrap:wrap;gap:8px}
+.mmeta span{font-size:12.5px;color:var(--muted);padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+.lsr{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.route{display:grid;grid-template-columns:auto auto auto 1fr;gap:10px;align-items:baseline;font-size:13px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.rk{color:var(--muted)} .ra{color:var(--faint)} .rv{color:var(--ink)} .rn{color:var(--faint);text-align:right;font-size:12px}
+.tl{margin-top:8px}
+.tlbar{display:flex;height:8px;border-radius:99px;overflow:hidden;gap:2px}
+.tli{background:#3d5cff} .tlq{background:var(--green)}
+.tll{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:12px;color:var(--faint)}
+.tll b{color:var(--muted);font-weight:500}
+.kpis{display:grid;grid-template-columns:1.25fr 1.25fr 1fr 1fr 1fr;border-radius:0 0 23px 23px;background:#0f0f11;overflow:hidden}
+.kpi{padding:24px 24px 26px;border-left:1px solid rgba(255,255,255,.06);border-top:1px solid rgba(255,255,255,.06)}
+.kpi:first-child{border-left:0}
+.kt{font-size:12px;color:var(--faint);font-family:var(--mono);letter-spacing:.03em;margin-bottom:10px}
+.kn{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.kn b{font-size:40px;line-height:1;color:var(--ink);font-weight:700;letter-spacing:-.03em}
+.kn b.warnn{color:var(--coral)}
+.kn small{font-size:14px;color:var(--faint)}
+.ks{font-size:12.5px;color:var(--muted);margin-top:6px}
+.kr{display:flex;align-items:center;gap:14px}
+.ring{--p:50;--c:var(--blue);width:50px;height:50px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:conic-gradient(var(--c) calc(var(--p)*1%),#232326 0);-webkit-mask:radial-gradient(farthest-side,transparent 72%,#000 73%);mask:radial-gradient(farthest-side,transparent 72%,#000 73%);position:relative}
+.kr .ring+div{min-width:0}
+.ring span{display:none}
+.sbar{display:flex;height:8px;border-radius:99px;overflow:hidden;margin:16px 0 10px;gap:2px}
 .sbar span{display:block}
 .s1{background:var(--green)} .s2{background:#3d5cff} .s3{background:var(--coral)} .s4{background:#3a3a3a}
-.lg{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-right:14px}
-.lg i{width:9px;height:9px;border-radius:3px;display:inline-block}
-.toph{font-size:14px;color:var(--ink);font-weight:500;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.toph small{color:var(--faint);font-weight:400;font-size:12px;margin-left:6px}
-.tb{display:grid;grid-template-columns:170px 70px 1fr 48px;gap:12px;align-items:center;width:100%;text-align:left;padding:7px 0;border-bottom:1px solid var(--line2)}
+.kl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted)}
+.kl i,.lg i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:5px}
+.mapl{display:flex;flex-direction:column;gap:5px;margin-top:14px}
+.mapl span{display:flex;align-items:center;gap:8px;font-size:12.5px;font-family:var(--mono)}
+.mapl i{width:7px;height:7px;border-radius:50%}
+.mapl .on{color:var(--ink)} .mapl .on i{background:var(--green);box-shadow:0 0 8px rgba(62,213,152,.8)}
+.mapl .off{color:var(--faint);text-decoration:line-through;text-decoration-color:rgba(255,90,67,.6)} .mapl .off i{background:var(--coral);opacity:.7}
+.topsec{margin-top:40px}
+.toph{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;font-size:15px;color:var(--ink);font-weight:500;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.lg{display:inline-flex;align-items:center;font-size:12px;color:var(--muted);margin-left:14px;font-weight:400}
+.toplist{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+.tb{display:grid;grid-template-columns:24px 170px 64px 1fr 44px;gap:12px;align-items:center;width:100%;text-align:left;padding:9px 0;border-bottom:1px solid var(--line2)}
 .tb:hover .tn{color:var(--blue-l)}
+.tr{font-size:11px;color:var(--faint)}
 .tn{font-size:12.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tk{font-size:11.5px;color:var(--faint)}
-.tbar{display:flex;height:8px;background:#1b1b1b;border-radius:99px;overflow:hidden}
+.tk{font-size:11px;color:var(--faint)}
+.tbar{display:flex;height:6px;background:#1b1b1d;border-radius:99px;overflow:hidden}
 .ti{background:#3d5cff} .tq{background:var(--green)}
 .tv{font-size:12.5px;color:var(--muted);text-align:right}
-.lg2{margin-top:10px}
 .nowbtn{margin-top:30px}
+@media (max-width:1100px){.kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(odd){border-left:0}.kpi:first-child{grid-column:1/-1}.llmstrip{grid-template-columns:1fr}.toplist{grid-template-columns:1fr}}
+@media (max-width:640px){.kpis{grid-template-columns:1fr}.kpi{border-left:0}.tb{grid-template-columns:22px 1fr 60px 40px}.tk{display:none}.llmstrip{padding:22px}.rn{display:none}}
 .t.live{color:var(--green);border-color:rgba(62,213,152,.35);display:inline-flex;align-items:center;gap:5px}
 .t.dim{color:var(--faint)}
 .ld{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(62,213,152,.8);display:inline-block}
@@ -327,6 +366,8 @@ section#now{border-top:0}
 }
 
 .nowgrid .defs dt{align-items:flex-start}
+
+.kr .ks{white-space:nowrap;font-size:12px}
 </style>
 </head>
 <body>
@@ -349,13 +390,31 @@ section#now{border-top:0}
 <aside class="side" id="side" aria-label="목차"></aside>
 <div class="content">
 <section id="now"><div class="wrap">
-  <div class="sh"><div><div class="kicker">In use now</div><h2>지금 하네스에서 <em>쓰는 것</em></h2></div>
-    <p id="nowlede"></p></div>
-  <div class="nowgrid">
-    <dl class="defs" id="nowfacts"></dl>
-    <div><div class="toph">실행에서 많이 불린 도구·기능 <small>(불린 실행 수 기준, 막대는 qwen4 실행 몫을 따로 칠함)</small></div><div id="toplist"></div></div>
+  <div class="kicker">In use now</div>
+  <h2 class="nowh">지금 하네스에서 <em>쓰는 것</em></h2>
+  <p class="nowlede" id="nowlede"></p>
+
+  <div class="board">
+    <div class="llmstrip">
+      <div class="lsl">
+        <span class="livepill"><span class="pulse"></span>LIVE · 기본 LLM</span>
+        <div class="model mono">qwen4-35b-a3b</div>
+        <div class="mmeta"><span>Qwen/Qwen4-35B-A3B-FP8</span><span>vLLM</span><span>35B · 활성 3B</span><span>문맥 1M</span></div>
+      </div>
+      <div class="lsr">
+        <div class="route"><span class="rk mono">default</span><span class="ra">→</span><span class="rv mono">qwen4-35b-a3b</span><span class="rn">에이전트 28개</span></div>
+        <div class="route"><span class="rk mono">route:reader</span><span class="ra">→</span><span class="rv mono">qwen4-35b-a3b</span><span class="rn">따로 지정 없음 · page_reader</span></div>
+        <div class="tl" id="tl"></div>
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
   </div>
-  <div class="nowbtn"><button class="btn ghost" id="golive">하네스에서 사용 중인 것만 목록에서 보기 →</button></div>
+
+  <div class="topsec">
+    <div class="toph"><span>실행에서 많이 불린 도구·기능</span><span class="lg2"><span class="lg"><i class="s2"></i>inkling-2-mini 실행</span><span class="lg"><i class="s1"></i>qwen4 실행</span></span></div>
+    <div class="toplist" id="toplist"></div>
+  </div>
+  <div class="nowbtn"><button class="btn primary" id="golive">하네스에서 사용 중인 것만 보기 →</button></div>
 </div></section>
 
 <section id="catalog" class="cat"><div class="wrap">
@@ -611,26 +670,31 @@ document.getElementById("gaptable").innerHTML = `<thead><tr><th>번호</th><th>�
 
 // "harness now" panel
 (function(){
-  const o = D.over, r = o.router, N = x => x.toLocaleString();
-  document.getElementById("nowlede").textContent = `${o.collected} 기준. 서빙 상태는 하네스 API에서, 쓰인 정도는 저장된 실행 ${N(o.runs)}개(2026-12-01~08)의 도구 호출에서 셌다. 실행의 대부분이 내 atom mapping 실험(analyst)이라, 횟수는 내 쓰임새를 보여 준다.`;
-  const seg = (n, cls, lab) => n ? `<span class="${cls}" style="flex:${n}" title="${lab} ${n}"></span>` : "";
-  const facts = [
-    ["LLM", `<b class="mono">qwen4-35b-a3b</b> · vLLM, 문맥 1M · 에이전트 28개의 기본 경로(default). 문서 읽기 경로(route:reader)도 따로 지정되지 않아 같은 모델로 간다.<br><span class="muted2">12월 8일 전에는 inkling-2-mini (실행 ${N(o.models["inkling-2-mini"]||0)}개). qwen4 실행은 ${N(o.models["qwen4-35b-a3b"]||0)}개.</span>`],
-    ["router 도구", `<div class="sbar">${seg(r.running,"s1","늘 떠 있음")}${seg(r.oncall,"s2","부르면 뜸")}${seg(r.down,"s3","응답 안 함")}${seg(r.listed,"s4","목록에만")}</div>
-      <span class="lg"><i class="s1"></i>늘 떠 있음 ${r.running}</span><span class="lg"><i class="s2"></i>부르면 뜸 ${r.oncall}</span><span class="lg"><i class="s3"></i>응답 안 함 ${r.down}</span><span class="lg"><i class="s4"></i>목록에만 ${r.listed}</span>
-      <br><span class="muted2">${r.total}개 중 실행에서 실제로 불린 것은 ${r.used}개.</span>`],
-    ["atom mapping", `mapper 5개 중 <b>2개만 응답</b> (graphormer-mapper, indigo-automapper). rxn-mapper, rxnmapper-v2, localmapper는 "not a serving atom_mapping member". 12월 8일 저녁 다시 확인.`],
-    ["공통 기능", `${o.caps}개 중 ${o.capsused}개가 실행에서 쓰였다`],
-    ["에이전트 전용 함수", `${o.afn}개 중 ${o.afnused}개가 실행에서 쓰였다`],
-    ["에이전트", `${o.agents}개 중 ${o.agentsused}개가 실행된 적 있다`],
+  const o = D.over, r = o.router, N = x => (x||0).toLocaleString();
+  document.getElementById("nowlede").textContent = `${o.collected} 기준. 서빙 상태는 하네스 API에서, 쓰인 정도는 저장된 실행 ${N(o.runs)}개(12월 1~8일)의 도구 호출에서 셌다. 실행 대부분이 내 atom mapping 실험이라, 횟수는 우리 실험의 쓰임새다.`;
+  const ink = o.models["inkling-2-mini"]||0, qw = o.models["qwen4-35b-a3b"]||0;
+  document.getElementById("tl").innerHTML = `<div class="tlbar"><span class="tli" style="flex:${ink}"></span><span class="tlq" style="flex:${Math.max(qw, ink*0.08)}"></span></div>
+    <div class="tll"><span><b class="mono">inkling-2-mini</b> 12월 1~7일 · 실행 ${N(ink)}개</span><span><b class="mono">qwen4</b> 12월 8일~ · ${N(qw)}개</span></div>`;
+  const ring = (a, b, col) => `<div class="ring" style="--p:${a/b*100};--c:${col}"><span>${Math.round(a/b*100)}%</span></div>`;
+  const MAP = [["graphormer-mapper",1],["indigo-automapper",1],["rxn-mapper",0],["rxnmapper-v2",0],["localmapper",0]];
+  const live = r.running + r.oncall;
+  const k = [
+    `<div class="kpi"><div class="kt">router 도구</div><div class="kn"><b>${live}</b><small>/ ${r.total}</small></div><div class="ks">지금 부를 수 있음</div>
+      <div class="sbar"><span class="s1" style="flex:${r.running}"></span><span class="s2" style="flex:${r.oncall}"></span><span class="s3" style="flex:${r.down}"></span><span class="s4" style="flex:${r.listed}"></span></div>
+      <div class="kl"><span><i class="s1"></i>늘 떠 있음 ${r.running}</span><span><i class="s2"></i>부르면 뜸 ${r.oncall}</span><span><i class="s3"></i>응답 안 함 ${r.down}</span><span><i class="s4"></i>목록에만 ${r.listed}</span></div></div>`,
+    `<div class="kpi"><div class="kt">atom mapping mapper</div><div class="kn"><b class="warnn">2</b><small>/ 5 응답</small></div><div class="ks">12월 8일 저녁 다시 불러 확인</div>
+      <div class="mapl">${MAP.map(([n,ok]) => `<span class="${ok?"on":"off"}"><i></i>${n}</span>`).join("")}</div></div>`,
+    `<div class="kpi"><div class="kt">공통 기능</div><div class="kr">${ring(o.capsused,o.caps,"var(--blue-l)")}<div><div class="kn"><b>${o.capsused}</b><small>/ ${o.caps}</small></div><div class="ks">실행에서 씀</div></div></div></div>`,
+    `<div class="kpi"><div class="kt">에이전트 전용 함수</div><div class="kr">${ring(o.afnused,o.afn,"var(--violet)")}<div><div class="kn"><b>${o.afnused}</b><small>/ ${o.afn}</small></div><div class="ks">실행에서 씀</div></div></div></div>`,
+    `<div class="kpi"><div class="kt">에이전트</div><div class="kr">${ring(o.agentsused,o.agents,"var(--gold)")}<div><div class="kn"><b>${o.agentsused}</b><small>/ ${o.agents}</small></div><div class="ks">실행된 적 있음</div></div></div></div>`,
   ];
-  document.getElementById("nowfacts").innerHTML = facts.map(([a,b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
+  document.getElementById("kpis").innerHTML = k.join("");
   const mx = Math.max(...o.top.map(t => t[3]));
   const kind = c => c==="cap" ? "공통 기능" : c==="agentfn" ? "전용 함수" : "router 도구";
-  document.getElementById("toplist").innerHTML = o.top.map(([id,l,c,runs,calls,q,last]) => `<button class="tb" data-open="${esc(id)}">
-     <span class="tn mono">${esc(id)}</span><span class="tk">${kind(c)}</span>
+  document.getElementById("toplist").innerHTML = o.top.map(([id,l,c,runs,calls,q,last],n) => `<button class="tb" data-open="${esc(id)}">
+     <span class="tr mono">${String(n+1).padStart(2,"0")}</span><span class="tn mono">${esc(id)}</span><span class="tk">${kind(c)}</span>
      <span class="tbar"><span class="ti" style="width:${(runs-q)/mx*100}%"></span><span class="tq" style="width:${q/mx*100}%"></span></span>
-     <span class="tv mono">${N(runs)}</span></button>`).join("") + `<div class="lg2"><span class="lg"><i class="s2"></i>inkling-2-mini 실행</span><span class="lg"><i class="s1"></i>qwen4 실행</span></div>`;
+     <span class="tv mono">${N(runs)}</span></button>`).join("");
   document.getElementById("toplist").onclick = e => { const t=e.target.closest("[data-open]"); if(t) open(t.dataset.open, "tool"); };
 })();
 render();
