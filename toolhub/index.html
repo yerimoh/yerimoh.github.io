@@ -530,7 +530,8 @@ if (LANG==="ko"){ document.documentElement.lang = "ko";
   document.querySelectorAll("[data-kop]").forEach(el => el.placeholder = el.dataset.kop); }
 document.querySelectorAll("[data-lang]").forEach(b => { b.classList.toggle("on", b.dataset.lang===LANG);
   b.onclick = () => { try { localStorage.setItem("hubLang", b.dataset.lang); sessionStorage.setItem("hubY", String(scrollY)); } catch(e){}
-    location.href = location.pathname + location.hash; }; });
+    if (new URLSearchParams(location.search).has("lang")) location.replace(location.pathname + location.hash);
+    else location.reload(); }; });
 try { const y = sessionStorage.getItem("hubY"); if (y){ sessionStorage.removeItem("hubY"); addEventListener("load", () => scrollTo({top:+y, behavior:"instant"})); } } catch(e){}
 const $ = id => document.getElementById(id);
 const catInfo = {}; Object.entries(D.cats).forEach(([l,cs]) => cs.forEach(([k,lab,g,d]) => catInfo[l+"|"+k] = {lab,g,d}));
